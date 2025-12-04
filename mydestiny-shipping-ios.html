@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mydestiny Boutique Shipping</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f5f5f5;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #007aff;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-generate {
+      background: #007aff;
+      color: white;
+    }
+
+    .btn-print {
+      background: #34c759;
+      color: white;
+    }
+
+    .btn-copy {
+      background: #5856d6;
+      color: white;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    #receipt {
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .receipt-title {
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .app-container {
+        margin: 0;
+        padding: 0;
+      }
+      .card.form-card {
+        display: none; /* hide form, only print receipt */
+      }
+      .card.receipt-card {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- FORM -->
+    <div class="card form-card">
+      <h1>Mydestiny Shipping</h1>
+
+      <label>Shop Name</label>
+      <input id="shopName" type="text" value="Mydestiny Boutique" />
+
+      <label>Shop Phone Number</label>
+      <input id="shopPhone" type="text" value="085 227 237" />
+
+      <label>Customer Name</label>
+      <input id="customerName" type="text" placeholder="Customer name" />
+
+      <label>Customer Phone Number</label>
+      <input id="customerPhone" type="text" placeholder="Customer phone" />
+
+      <label>Location</label>
+      <textarea id="location" rows="2" placeholder="Address / Location"></textarea>
+
+      <label>Code of Product</label>
+      <input id="productCode" type="text" placeholder="Product code" />
+
+      <label>Ending Text</label>
+      <textarea id="endingText" rows="2">thank you for support my destiny boutique</textarea>
+
+      <div class="btn-row">
+        <button class="btn-generate" onclick="generateReceipt()">Generate</button>
+        <button class="btn-print" onclick="window.print()">Print</button>
+      </div>
+
+      <button class="btn-copy" onclick="copyReceipt()">
+        Copy Text (for printer app)
+      </button>
+    </div>
+
+    <!-- RECEIPT PREVIEW -->
+    <div class="card receipt-card">
+      <div class="receipt-title">Receipt Preview</div>
+      <div id="receipt">
+Mydestiny Boutique
+Phone: 085 227 237
+
+Customer : 
+Phone    : 
+Location : 
+
+Product Code: 
+
+thank you for support my destiny boutique
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateReceipt() {
+      const shopName = document.getElementById('shopName').value || '';
+      const shopPhone = document.getElementById('shopPhone').value || '';
+      const customerName = document.getElementById('customerName').value || '';
+      const customerPhone = document.getElementById('customerPhone').value || '';
+      const location = document.getElementById('location').value || '';
+      const productCode = document.getElementById('productCode').value || '';
+      const endingText = document.getElementById('endingText').value || '';
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString();
+      const timeStr = now.toLocaleTimeString();
+
+      const receiptText =
+`${shopName}
+Phone: ${shopPhone}
+
+Date: ${dateStr}
+Time: ${timeStr}
+
+Customer : ${customerName}
+Phone    : ${customerPhone}
+Location : ${location}
+
+Product Code: ${productCode}
+
+${endingText}`;
+
+      document.getElementById('receipt').textContent = receiptText;
+    }
+
+    async function copyReceipt() {
+      const text = document.getElementById('receipt').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Receipt text copied.\nYou can paste it into your mini printer app.');
+      } catch (e) {
+        alert('Cannot copy automatically. Long-press the text and copy manually.');
+      }
+    }
+  </script>
+</body>
+</html>
